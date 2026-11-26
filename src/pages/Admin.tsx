@@ -46,17 +46,18 @@ export default function Admin() {
 		const items = await getPendingMessages();
 		const previews: Record<string, string> = {};
 
-		console.log(items)
-
 		setPending(items);
+
 		await Promise.allSettled(
 			items
 				.filter((message: TributeMessage) => message.imagePath)
 				.map(async (message: TributeMessage) => {
 					const url: string | null = await getSignedUrl(message.imagePath as string);
-					console.log('url', url);
-					if (url) previews[message.id] = url;
-				})
+
+					if (url) {
+						previews[message.id] = url;
+					}
+				}),
 		);
 		setImagePreviews(previews);
 	}
