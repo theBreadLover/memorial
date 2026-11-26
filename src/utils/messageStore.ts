@@ -10,7 +10,17 @@ export type TributeMessage = {
 	imagePath: string | null;
 }
 
-function mapRow(row: any): TributeMessage {
+type TributeMessageRow = {
+	id: string;
+	author: string;
+	relation: string;
+	message: string;
+	created_at: string;
+	status: TributeMessage["status"];
+	image_path: string | null;
+}
+
+function mapRow(row: TributeMessageRow): TributeMessage {
 	return {
 		id: row.id,
 		author: row.author,

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type { Session } from "@supabase/supabase-js";
 import { supabase } from "../utils/supabaseClient";
 import {
 	approveMessage,
@@ -9,7 +10,7 @@ import {
 import { getSignedUrl, approvedImage, removeImage} from "../utils/imageStore.ts";
 
 export default function Admin() {
-	const [session, setSession] = useState<any>(null);
+	const [session, setSession] = useState<Session | null>(null);
 	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
 	const [loginError, setLoginError] = useState<string | null>(null);
@@ -17,8 +18,27 @@ export default function Admin() {
 	const [imagePreviews, setImagePreviews] = useState<Record<string, string>>({});
 
 	useEffect(() => {
-		supabase.auth.getSession().then(({data}) => setSession(data.session));
-		const {data: listener} = supabase.auth.onAuthStateChange((_event, s) => setSession(s));
+		supabase.auth.getSession().then(({ data }) => {
+			setSession(data.session);
+
+			if (data.session) {
+				void refresh();
+			}
+		});
+
+		const { data: listener } = supabase.auth.onAuthStateChange(
+			(_event, nextSession) => {
+				setSession(nextSession);
+
+				if (nextSession) {
+					void refresh();
+				} else {
+					setPending([]);
+					setImagePreviews({});
+				}
+			},
+		);
+
 		return () => listener.subscription.unsubscribe();
 	}, []);
 
@@ -40,10 +60,6 @@ export default function Admin() {
 		);
 		setImagePreviews(previews);
 	}
-
-	useEffect(() => {
-		if (session) refresh();
-	}, [session]);
 
 	async function handleLogin(e: React.SubmitEvent) {
 		e.preventDefault();

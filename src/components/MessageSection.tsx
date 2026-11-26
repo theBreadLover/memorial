@@ -6,7 +6,7 @@ type properties = {
 
 export default function MessageSection({author, relation, message}: properties) {
 
-	let paragraphs: string[] = message.trim().split('\n');
+	const paragraphs: string[] = message.trim().split('\n');
 
 	return (
 		<article
