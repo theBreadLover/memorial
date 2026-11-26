@@ -26,17 +26,14 @@ export default function App () {
   return (
     <HashRouter>
       <main
-        className="app-container"
+        className="memorial-container"
         role="main"
         aria-labelledby="memorial-title"
-        >
-        <div className="memorial-frame">
-          <div className="frame-mountains" />
-          <Routes>
-            <Route path="/" element={<MainSite />} />
-            <Route path="/admin" element={<Admin />} />
-          </Routes>
-        </div>
+      >
+        <Routes>
+          <Route path="/" element={<MainSite />} />
+          <Route path="/>admin" element={<Admin />} />
+        </Routes>
       </main>
     </HashRouter>
   )
