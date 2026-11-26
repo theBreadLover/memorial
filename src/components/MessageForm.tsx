@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { submitMessage } from "../utils/messageStore";
 import { uploadImage } from "../utils/imageStore.ts";
 
@@ -13,6 +13,14 @@ export default function MessageForm() {
 	const [submitted, setSubmitted] = useState(false);
 	const [submitting, setSubmitting] = useState(false);
 	const [error, setError] = useState<string | null>(null);
+
+	useEffect(() => {
+		return () => {
+			if (imagePreview) {
+				URL.revokeObjectURL(imagePreview);
+			}
+		};
+	}, [imagePreview]);
 
 	function handleImageChange(event: React.ChangeEvent<HTMLInputElement>) {
 		const file = event.target.files?.[0] ?? null;
@@ -118,7 +126,7 @@ export default function MessageForm() {
 				{imagePreview && (
 					<img
 						src={imagePreview}
-						alt="preview of your photo"
+						alt="Preview of your selected photo"
 						className="mt-3 rounded-xl max-h-48 object-cover"
 					/>
 				)}
