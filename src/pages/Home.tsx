@@ -3,12 +3,12 @@ import images from "../utils/images.ts";
 import Section from "../components/Section.tsx";
 import { getSignedUrl } from "../utils/imageStore.ts";
 
-export default function Home () {
+export default function Home() {
 	const [portraitUrl, setPortraitUrl] = useState<string | null>(null);
 
 	useEffect(() => {
 		getSignedUrl(images[1].path).then(setPortraitUrl);
-	}, [])
+	}, []);
 
 	return (
 		<>
@@ -66,30 +66,27 @@ export default function Home () {
 			{/* Interaction Section */}
 			<Section
 				title={"Interactions"}
-				text={"Edwin was a easy-going guy that always managed to get along with everybody that He approached. He always liked to take part in group" +
+				text={
+					"Edwin was a easy-going guy that always managed to get along with everybody that He approached. He always liked to take part in group" +
 					" outings and celebrations, as well as going to events with his motorcycle.\nHe was open to new adventures with friends. He used to go" +
 					" ice-skating every weekend and work out at the gym the rest of the week.\nRiding his motorcycle to new places every night when he was" +
-					" not busy.\n Also discovering new places to eat and chill was also another hobby of his."}
-
+					" not busy.\n Also discovering new places to eat and chill was also another hobby of his."
+				}
 			/>
 
 			{/* Memories Section */}
-			<section
-				className="section-container"
-				aria-labelledby="memories-title"
-			>
-				<h2
-					id="memories-title"
-					className="section-title"
-				>
+			<section className="section-container" aria-labelledby="memories-title">
+				<h2 id="memories-title" className="section-title">
 					Favorite Memories
 				</h2>
 				<ul className="list-disc pl-4 text-slate-600 space-y-2">
 					<li>Going to the gym together.</li>
-					<li>Edwin telling about his progress on his goal to get a new bike.</li>
+					<li>
+						Edwin telling about his progress on his goal to get a new bike.
+					</li>
 					<li>Going to ice-skate every weekend.</li>
 				</ul>
 			</section>
 		</>
 	);
-};
+}

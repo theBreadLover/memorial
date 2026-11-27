@@ -5,9 +5,14 @@ import {
 	approveMessage,
 	getPendingMessages,
 	rejectMessage,
-	type TributeMessage, updateMessageImagePath,
+	type TributeMessage,
+	updateMessageImagePath,
 } from "../utils/messageStore";
-import { getSignedUrl, approvedImage, removeImage} from "../utils/imageStore.ts";
+import {
+	getSignedUrl,
+	approvedImage,
+	removeImage,
+} from "../utils/imageStore.ts";
 
 export default function Admin() {
 	const [session, setSession] = useState<Session | null>(null);
@@ -15,7 +20,9 @@ export default function Admin() {
 	const [password, setPassword] = useState("");
 	const [loginError, setLoginError] = useState<string | null>(null);
 	const [pending, setPending] = useState<TributeMessage[]>([]);
-	const [imagePreviews, setImagePreviews] = useState<Record<string, string>>({});
+	const [imagePreviews, setImagePreviews] = useState<Record<string, string>>(
+		{},
+	);
 
 	useEffect(() => {
 		supabase.auth.getSession().then(({ data }) => {
@@ -52,7 +59,9 @@ export default function Admin() {
 			items
 				.filter((message: TributeMessage) => message.imagePath)
 				.map(async (message: TributeMessage) => {
-					const url: string | null = await getSignedUrl(message.imagePath as string);
+					const url: string | null = await getSignedUrl(
+						message.imagePath as string,
+					);
 
 					if (url) {
 						previews[message.id] = url;
@@ -65,7 +74,10 @@ export default function Admin() {
 	async function handleLogin(e: React.SubmitEvent) {
 		e.preventDefault();
 		setLoginError(null);
-		const {error} = await supabase.auth.signInWithPassword({email, password});
+		const { error } = await supabase.auth.signInWithPassword({
+			email,
+			password,
+		});
 		if (error) setLoginError("Incorrect email or password.");
 	}
 
@@ -91,9 +103,10 @@ export default function Admin() {
 	if (!session) {
 		return (
 			<section className="w-full max-w-sm mx-auto py-14 sm:py-24 px-4 text-center">
-				<h1 className="text-2xl font-semibold text-slate-800 mb-4">Admin sign-in</h1>
-				<form onSubmit={handleLogin}
-				      className="space-y-3">
+				<h1 className="text-2xl font-semibold text-slate-800 mb-4">
+					Admin sign-in
+				</h1>
+				<form onSubmit={handleLogin} className="space-y-3">
 					<input
 						type="email"
 						value={email}
@@ -111,8 +124,8 @@ export default function Admin() {
 						className="form-field-input"
 					/>
 					{loginError && <p className="text-sm text-red-600">{loginError}</p>}
-					<button type="submit"
-					        className="btn-primary">Sign in
+					<button type="submit" className="btn-primary">
+						Sign in
 					</button>
 				</form>
 			</section>
@@ -134,7 +147,9 @@ export default function Admin() {
 				</button>
 			</div>
 
-			{pending.length === 0 && <p className="text-slate-500">Nothing waiting for review.</p>}
+			{pending.length === 0 && (
+				<p className="text-slate-500">Nothing waiting for review.</p>
+			)}
 
 			<div className="space-y-4">
 				{pending.map((message: TributeMessage) => (
@@ -150,10 +165,20 @@ export default function Admin() {
 							/>
 						)}
 						<div className="mt-4 flex gap-3">
-							<button onClick={async () => {await handleApprove(message)}} className="btn-primary px-4 py-1.5 text-sm">
+							<button
+								onClick={async () => {
+									await handleApprove(message);
+								}}
+								className="btn-primary px-4 py-1.5 text-sm"
+							>
 								Approve
 							</button>
-							<button onClick={async () => {await handleReject(message)}} className="btn-secondary">
+							<button
+								onClick={async () => {
+									await handleReject(message);
+								}}
+								className="btn-secondary"
+							>
 								Reject
 							</button>
 						</div>
