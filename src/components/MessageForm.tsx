@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { submitMessage } from "../utils/messageStore";
-import { uploadImage } from "../utils/imageStore.ts";
+import { removeImage ,uploadImage  } from "../utils/imageStore.ts";
 
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5mb
 
@@ -48,13 +48,24 @@ export default function MessageForm() {
 
 	async function handleSubmit(e: React.SubmitEvent) {
 		e.preventDefault();
-		if (!author.trim() || !relation.trim() || !text.trim()) return;
+		if (!author.trim() || !relation.trim() || !text.trim()) {
+			return;
+		}
 
 		setSubmitting(true);
 		setError(null);
+
+		let uploadedImagePath: string | null = null;
+
 		try {
-			const imagePath = image ? await uploadImage(image) : null;
-			await submitMessage(author, relation, text, imagePath);
+			uploadedImagePath = image ? await uploadImage(image) : null;
+
+			await submitMessage(
+				author,
+				relation,
+				text,
+				uploadedImagePath,
+			);
 
 			setAuthor("");
 			setRelation("");
@@ -63,7 +74,12 @@ export default function MessageForm() {
 			setImagePreview(null);
 			setSubmitted(true);
 		} catch {
-			setError("Sorry, that message couldn't be sent. Please try again.");
+			if (uploadedImagePath) {
+				await removeImage(uploadedImagePath).catch(() => undefined);
+
+			}
+
+			setError("Sorry, that message could not be sent. Please try again.");
 		} finally {
 			setSubmitting(false);
 		}
