@@ -1,13 +1,21 @@
 import { useEffect, useState } from "react";
-import images from "../utils/images.ts";
+import { getImageByRole } from "../utils/images.ts";
 import Section from "../components/Section.tsx";
 import { getSignedUrl } from "../utils/imageStore.ts";
+
+const portraitImage = getImageByRole("portrait");
 
 export default function Home() {
 	const [portraitUrl, setPortraitUrl] = useState<string | null>(null);
 
 	useEffect(() => {
-		getSignedUrl(images[1].path).then(setPortraitUrl);
+		if (!portraitImage) {
+			return;
+		}
+
+		getSignedUrl(portraitImage.path)
+			.then(setPortraitUrl)
+			.catch(() => setPortraitUrl(null));
 	}, []);
 
 	return (
@@ -25,7 +33,7 @@ export default function Home() {
 						{portraitUrl ? (
 							<img
 								src={portraitUrl}
-								alt="Portrait of Edwin Hernandez"
+								alt={portraitImage?.alt ?? "Portrait of Edwin Hernandez"}
 								width={160}
 								height={160}
 								fetchPriority="high"

@@ -65,7 +65,7 @@ export default function Gallery() {
 			const curated: GalleryItem[] = images.map((image) => ({
 				id: image.id,
 				path: image.path,
-				caption: image.quote,
+				caption: image.caption,
 			}));
 
 			try {
