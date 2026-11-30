@@ -31,7 +31,7 @@ export default function App() {
 			>
 				<Routes>
 					<Route path="/" element={<MainSite />} />
-					<Route path="/>admin" element={<Admin />} />
+					<Route path="/admin" element={<Admin />} />
 				</Routes>
 			</main>
 		</HashRouter>
