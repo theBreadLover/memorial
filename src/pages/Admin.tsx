@@ -164,7 +164,7 @@ export default function Admin() {
 								className="mt-3 mx-auto rounded-xl max-h-56 object-fill"
 							/>
 						)}
-						<div className="mt-4 flex gap-3">
+						<div className="mt-5 flex justify-center gap-3">
 							<button
 								onClick={async () => {
 									await handleApprove(message);
