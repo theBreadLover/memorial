@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { getImageByRole } from "../utils/images.ts";
-import Section from "../components/Section.tsx";
+import StoryMap from "../components/StoryMap.tsx";
 import { getSignedUrl } from "../utils/imageStore.ts";
 
 const portraitImage = getImageByRole("portrait");
@@ -64,23 +64,7 @@ export default function Home() {
 				</time>
 			</header>
 
-			{/* Introduction Section */}
-			<Section
-				title="Introduction"
-				text="He touched many lives with his kindness, strength, and warmth. His story lives on in the hearts of those who knew him.
-          He was a dreamer who always worked hard to acomplished his many achievements."
-			/>
-
-			{/* Interaction Section */}
-			<Section
-				title={"Interactions"}
-				text={
-					"Edwin was a easy-going guy that always managed to get along with everybody that He approached. He always liked to take part in group" +
-					" outings and celebrations, as well as going to events with his motorcycle.\nHe was open to new adventures with friends. He used to go" +
-					" ice-skating every weekend and work out at the gym the rest of the week.\nRiding his motorcycle to new places every night when he was" +
-					" not busy.\n Also discovering new places to eat and chill was also another hobby of his."
-				}
-			/>
+			<StoryMap />
 
 			{/* Memories Section */}
 			<section className="section-container" aria-labelledby="memories-title">

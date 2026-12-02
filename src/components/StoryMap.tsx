@@ -9,7 +9,10 @@ export default function StoryMap() {
 	);
 
 	return (
-		<section className="mx-auto max-w-5xl" aria-labelledby="story-map-title">
+		<section
+			className="mx-auto mb-16 w-full min-w-0 max-w-5xl px-4 sm:mb-20 sm:px-6 lg:mb-24"
+			aria-labelledby="story-map-title"
+		>
 			<header className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
 				<p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent-color">
 					His Story
@@ -28,7 +31,7 @@ export default function StoryMap() {
 				</p>
 			</header>
 
-			<div className="space-y-10 sm:space-y-14">
+			<div className="w-full min-w-0 space-y-8 sm:space-y-10 lg:space-y-14">
 				{orderedChapters.map((chapter: StoryChapter) => (
 					<StoryChapterSection key={chapter.id} chapter={chapter} />
 				))}

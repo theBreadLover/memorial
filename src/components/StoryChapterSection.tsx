@@ -42,53 +42,56 @@ export default function StoryChapterSection({
 	return (
 		<article
 			id={chapter.id}
-			className={`overflow-hidden rounded-3xl shadow-sm ${toneClasses[chapter.tone]}`}
+			className={`w-full min-w-0 overflow-hidden rounded-3xl shadow-sm ${toneClasses[chapter.tone]}`}
 			aria-labelledby={titleId}
 		>
-			<div className="grid gap-0 md:grid-cols-2">
-				<figure className="relative min-h-72 overflow-hidden bg-sage-light">
+			<div className="grid min-w-0 grid-cols-1 md:gird-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+				<figure className="relative min-w-0 overflow-hidden bg-sage-light">
 					{imageUrl ? (
 						<img
 							src={imageUrl}
 							alt={chapter.imageAlt}
 							loading="lazy"
 							decoding="async"
-							className="h-full min-h-72 w-full object-cover"
+							className="aspect-16/10 w-full object-cover md:aspect-auto md:h-full md:min-h-80"
 						/>
 					) : (
 						<div
-							className={`h-full min-h-72 w-full ${
+							className={`aspect-16/10 w-full md:aspect-auto md:h-full md:min-h-80 ${
 								hasImageError ? "bg-stone-200" : "animate-pulse bg-sage-light"
 							}`}
 							aria-hidden="true"
 						/>
 					)}
 
-					<figcaption className="absolute inset-x-0 bottom-0 bg-black/55 px-4 py-3 text-sm text-white">
+					<figcaption className="absolute inset-x-0 bottom-0 bg-black/55 px-4 py-2 text-sm text-white">
 						{chapter.caption}
 					</figcaption>
 				</figure>
 
-				<div className="flex flex-cols justify-center p-6 sm:p-8 lg:p-10">
-					<p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent-color">
+				<div className="min-w-0 p-6 sm:p-8 md:flex md:flex-col md:justify-center lg:p-10">
+					<p className="text-xs font-semibold uppercase leading-relaxed tracking-[0.18em] text-accent-color sm:text-sm">
 						{chapter.eyebrow}
 					</p>
 					<h2
 						id={titleId}
-						className="mt-3 font-serif text-3xl text-title-color sm:text-4xl"
+						className="mt-2 break-normal font-serif text-3xl leading-tight text-title-color sm:text-4xl"
 					>
 						{chapter.title}
 					</h2>
-					<div className="m-5 space-y-4">
-						{chapter.narrative.map((paragraph: string) => (
-							<p key={paragraph} className="leading-relaxed text-gray-700">
+					<div className="mt-4 space-y-3">
+						{chapter.narrative.map((paragraph: string, index: number) => (
+							<p
+								key={`${chapter.id}-paragraph-${index}`}
+								className="wrap-break-word text-base leading-relaxed text-gray-700"
+							>
 								{paragraph}
 							</p>
 						))}
 					</div>
 
 					{chapter.sensitive ? (
-						<p className="mt-6 text-sm italic text-muted-color">
+						<p className="mt-5 rounded-xl bg-white/50 px-4 py-3 text-sm italic leading-relaxed text-muted-color">
 							This chapter contains a sensitive memorial image.
 						</p>
 					) : null}
