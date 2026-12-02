@@ -45,7 +45,7 @@ export default function StoryChapterSection({
 			className={`w-full min-w-0 overflow-hidden rounded-3xl shadow-sm ${toneClasses[chapter.tone]}`}
 			aria-labelledby={titleId}
 		>
-			<div className="grid min-w-0 grid-cols-1 md:gird-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+			<div className="grid min-w-0 grid-cols-1 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
 				<figure className="relative min-w-0 overflow-hidden bg-sage-light">
 					{imageUrl ? (
 						<img
