@@ -64,7 +64,7 @@ export default function StoryChapterSection({
 						/>
 					)}
 
-					<figcaption className="absolute inset-x-0 bottom-0 bg-black/55 px-4 py-2 text-sm text-white">
+					<figcaption className="absolute inset-x-0 bottom-0 bg-black/60 px-4 py-2 text-sm text-white">
 						{chapter.caption}
 					</figcaption>
 				</figure>
