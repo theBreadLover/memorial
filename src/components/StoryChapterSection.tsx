@@ -1,9 +1,19 @@
 import { useEffect, useState } from "react";
-import type { StoryChapter, StoryChapterTone } from "../types/story.ts";
+import type {
+	MemorialImage,
+	StoryChapter,
+	StoryChapterTone,
+} from "../types/story.ts";
 import { getSignedUrl } from "../utils/imageStore.ts";
+import { getStoryImages } from "../utils/storyImages.ts";
 
 type StoryChapterSectionProps = {
 	chapter: StoryChapter;
+};
+
+type ResolvedStoryImage = {
+	image: MemorialImage;
+	url: string;
 };
 
 const toneClasses: Record<StoryChapterTone, string> = {
@@ -18,6 +28,7 @@ export default function StoryChapterSection({
 }: StoryChapterSectionProps) {
 	const [imageUrl, setImageUrl] = useState<string | null>(null);
 	const [hasImageError, setHasImageError] = useState<boolean>(false);
+	const [relatedImages, setRelatedImages] = useState<ResolvedStoryImage[]>([]);
 
 	useEffect(() => {
 		let isActive: boolean = true;
@@ -36,6 +47,50 @@ export default function StoryChapterSection({
 			isActive = false;
 		};
 	}, [chapter.imagePath]);
+
+	useEffect(() => {
+		let isActive: boolean = true;
+
+		const additionalImages: MemorialImage[] = getStoryImages(
+			chapter.relatedImageIds,
+		).filter((image: MemorialImage) => image.path !== chapter.imagePath);
+
+		Promise.all(
+			additionalImages.map(
+				async (image: MemorialImage): Promise<ResolvedStoryImage | null> => {
+					try {
+						const signedUrl: string | null = await getSignedUrl(image.path);
+
+						if (!signedUrl) {
+							return null;
+						}
+
+						return {
+							image,
+							url: signedUrl,
+						};
+					} catch {
+						return null;
+					}
+				},
+			),
+		).then((resolvedImages: Array<ResolvedStoryImage | null>) => {
+			if (!isActive) {
+				return;
+			}
+
+			const availableImages: ResolvedStoryImage[] = resolvedImages.filter(
+				(image: ResolvedStoryImage | null): image is ResolvedStoryImage =>
+					image !== null,
+			);
+
+			setRelatedImages(availableImages);
+		});
+
+		return () => {
+			isActive = false;
+		};
+	}, [chapter.imagePath, chapter.relatedImageIds]);
 
 	const titleId = `story-chapter-${chapter.id}`;
 
@@ -97,6 +152,33 @@ export default function StoryChapterSection({
 					) : null}
 				</div>
 			</div>
+			{relatedImages.length > 0 ? (
+				<div
+					className="grid grid-cols-2 gap-3 border-t border-black/5 p-3 sm:gap-4 sm:p-4 md:grid-cols-3"
+					aria-label={`Related images for ${chapter.title}`}
+				>
+					{relatedImages.map(({ image, url }: ResolvedStoryImage) => (
+						<figure
+							key={image.id}
+							className="relative min-w-0 overflow-hidden rounded-2xl bg-sage-light"
+						>
+							<img
+								src={url}
+								alt={image.alt}
+								loading="lazy"
+								decoding="async"
+								width={800}
+								height={600}
+								className="aspect-4/3 w-full object-cover"
+							/>
+
+							<figcaption className="absolute inset-x-0 bottom-0 bg-black/60 px-3 py-2 text-xs leading-snug text-white sm:text-sm">
+								{image.caption}
+							</figcaption>
+						</figure>
+					))}
+				</div>
+			) : null}
 		</article>
 	);
 }
