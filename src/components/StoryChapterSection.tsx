@@ -29,6 +29,13 @@ export default function StoryChapterSection({
 	const [imageUrl, setImageUrl] = useState<string | null>(null);
 	const [hasImageError, setHasImageError] = useState<boolean>(false);
 	const [relatedImages, setRelatedImages] = useState<ResolvedStoryImage[]>([]);
+	const [isSensitiveImageVisible, setIsSensitiveImageVisible] =
+		useState<boolean>(false);
+
+	const shouldHideImage: boolean =
+		chapter.sensitive === true && !isSensitiveImageVisible;
+
+	const imageContentId = `story-chapter-iamge-${chapter.id}`;
 
 	useEffect(() => {
 		let isActive: boolean = true;
@@ -101,8 +108,34 @@ export default function StoryChapterSection({
 			aria-labelledby={titleId}
 		>
 			<div className="grid min-w-0 grid-cols-1 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-				<figure className="relative min-w-0 overflow-hidden bg-sage-light">
-					{imageUrl ? (
+				<figure
+					id={imageContentId}
+					className="relative min-w-0 overflow-hidden bg-sage-light"
+				>
+					{shouldHideImage ? (
+						<div className="flex aspect-16/10 w-full flex-col items-center justify-center bg-linen px-6 text-center md:h-full md:min-h-80 md:aspect-auto">
+							<p className="text-sm font-semibold uppercase tracking-[0.18em] text-accent-color">
+								Sensitive memorial image
+							</p>
+
+							<p className="mt-3 max-w-sm leading-relaxed text-muted-color">
+								This chapter includes an image connected to the accident. You
+								can choose whether to view it.
+							</p>
+
+							<button
+								type="button"
+								aria-expanded={isSensitiveImageVisible}
+								aria-controls={imageContentId}
+								className="mt-5 rounded-full bg-accent-color px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-color"
+								onClick={() => {
+									setIsSensitiveImageVisible(true);
+								}}
+							>
+								Reveal image
+							</button>
+						</div>
+					) : imageUrl ? (
 						<img
 							src={imageUrl}
 							alt={chapter.imageAlt}
@@ -144,12 +177,6 @@ export default function StoryChapterSection({
 							</p>
 						))}
 					</div>
-
-					{chapter.sensitive ? (
-						<p className="mt-5 rounded-xl bg-white/50 px-4 py-3 text-sm italic leading-relaxed text-muted-color">
-							This chapter contains a sensitive memorial image.
-						</p>
-					) : null}
 				</div>
 			</div>
 			{relatedImages.length > 0 ? (
