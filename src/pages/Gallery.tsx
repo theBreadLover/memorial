@@ -8,9 +8,9 @@ type GalleryItem = {
 	id: string;
 	path: string;
 	caption: string;
-}
+};
 
-function LazyPhoto({item}: {item: GalleryItem}) {
+function LazyPhoto({ item }: { item: GalleryItem }) {
 	const [src, setSrc] = useState<string | null>(null);
 	const [hasError, setHasError] = useState(false);
 	const ref = useRef<HTMLLIElement>(null);
@@ -34,13 +34,13 @@ function LazyPhoto({item}: {item: GalleryItem}) {
 					observer.disconnect();
 				}
 			},
-			{rootMargin: "200px"}
+			{ rootMargin: "200px" },
 		);
 
 		observer.observe(element);
 
 		return () => observer.disconnect();
-	}, [item.path])
+	}, [item.path]);
 
 	return (
 		<li ref={ref}>
@@ -54,18 +54,18 @@ function LazyPhoto({item}: {item: GalleryItem}) {
 				<div className="gallery-figure h-48 sm:h-64 w-full bg-sage-light animate-pulse rounded-xl" />
 			)}
 		</li>
-	)
+	);
 }
 
 export default function Gallery() {
 	const [photos, setPhotos] = useState<GalleryItem[]>([]);
 
 	useEffect(() => {
-		async function load(){
+		async function load() {
 			const curated: GalleryItem[] = images.map((image) => ({
 				id: image.id,
 				path: image.path,
-				caption: image.quote,
+				caption: image.caption,
 			}));
 
 			try {
@@ -88,14 +88,8 @@ export default function Gallery() {
 	}, []);
 
 	return (
-		<section
-			className="section-container"
-			aria-labelledby="gallery-title"
-		>
-			<h2
-				id="gallery-title"
-				className="section-title"
-			>
+		<section className="section-container" aria-labelledby="gallery-title">
+			<h2 id="gallery-title" className="section-title">
 				Gallery
 			</h2>
 			<ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-6">
@@ -104,5 +98,5 @@ export default function Gallery() {
 				))}
 			</ul>
 		</section>
-	)
+	);
 }

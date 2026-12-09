@@ -1,14 +1,22 @@
 import { useEffect, useState } from "react";
-import images from "../utils/images.ts";
-import Section from "../components/Section.tsx";
+import { getImageByRole } from "../utils/images.ts";
+import StoryMap from "../components/StoryMap.tsx";
 import { getSignedUrl } from "../utils/imageStore.ts";
 
-export default function Home () {
+const portraitImage = getImageByRole("portrait");
+
+export default function Home() {
 	const [portraitUrl, setPortraitUrl] = useState<string | null>(null);
 
 	useEffect(() => {
-		getSignedUrl(images[1].path).then(setPortraitUrl);
-	}, [])
+		if (!portraitImage) {
+			return;
+		}
+
+		getSignedUrl(portraitImage.path)
+			.then(setPortraitUrl)
+			.catch(() => setPortraitUrl(null));
+	}, []);
 
 	return (
 		<>
@@ -25,7 +33,7 @@ export default function Home () {
 						{portraitUrl ? (
 							<img
 								src={portraitUrl}
-								alt="Portrait of Edwin Hernandez"
+								alt={portraitImage?.alt ?? "Portrait of Edwin Hernandez"}
 								width={160}
 								height={160}
 								fetchPriority="high"
@@ -56,40 +64,21 @@ export default function Home () {
 				</time>
 			</header>
 
-			{/* Introduction Section */}
-			<Section
-				title="Introduction"
-				text="He touched many lives with his kindness, strength, and warmth. His story lives on in the hearts of those who knew him.
-          He was a dreamer who always worked hard to acomplished his many achievements."
-			/>
-
-			{/* Interaction Section */}
-			<Section
-				title={"Interactions"}
-				text={"Edwin was a easy-going guy that always managed to get along with everybody that He approached. He always liked to take part in group" +
-					" outings and celebrations, as well as going to events with his motorcycle.\nHe was open to new adventures with friends. He used to go" +
-					" ice-skating every weekend and work out at the gym the rest of the week.\nRiding his motorcycle to new places every night when he was" +
-					" not busy.\n Also discovering new places to eat and chill was also another hobby of his."}
-
-			/>
+			<StoryMap />
 
 			{/* Memories Section */}
-			<section
-				className="section-container"
-				aria-labelledby="memories-title"
-			>
-				<h2
-					id="memories-title"
-					className="section-title"
-				>
+			<section className="section-container" aria-labelledby="memories-title">
+				<h2 id="memories-title" className="section-title">
 					Favorite Memories
 				</h2>
 				<ul className="list-disc pl-4 text-slate-600 space-y-2">
 					<li>Going to the gym together.</li>
-					<li>Edwin telling about his progress on his goal to get a new bike.</li>
+					<li>
+						Edwin telling about his progress on his goal to get a new bike.
+					</li>
 					<li>Going to ice-skate every weekend.</li>
 				</ul>
 			</section>
 		</>
 	);
-};
+}

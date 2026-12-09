@@ -1,0 +1,95 @@
+import type { StoryChapter } from "../types/story.ts";
+
+const storyChapters = [
+	{
+		id: "first-meeting",
+		order: 1,
+		eyebrow: "How the story began",
+		title: "The day I met Edwin",
+		narrative: [
+			"This chapter will introduce how Edwin entered the lives of the people who remember him.",
+		],
+		imagePath: "curated/image1.jpg",
+		imageAlt: "The day I met Edwin",
+		caption: "The day I met him",
+		tone: "warm",
+		relatedImageIds: ["image_1"],
+	},
+	{
+		id: "always-moving-forward",
+		order: 2,
+		eyebrow: "His determination",
+		title: "Always moving forward",
+		narrative: [
+			"Edwin was a dreamer who worked hard toward his goals.",
+			"He enjoyed talking about his progress and his goal of getting a new motorcycle.",
+		],
+		imagePath: "curated/image2.jpg",
+		imageAlt: "Edwin with his motorcycle",
+		caption: "Edwin with his bike",
+		tone: "reflective",
+		relatedImageIds: ["image_2"],
+	},
+	{
+		id: "new-adventures",
+		order: 3,
+		eyebrow: "New experiences",
+		title: "Open to every adventure",
+		narrative: [
+			"Edwin enjoyed sharing new experiences with his friends.",
+			"He went ice-skating on weekends, worked out at the gym, and joined group outings and celebrations.",
+		],
+		imagePath: "curated/image3.jpg",
+		imageAlt: "Edwin ice-skating for the first time",
+		caption: "First time ice-skating",
+		tone: "joyful",
+		relatedImageIds: ["image_3"],
+	},
+	{
+		id: "roads-and-gatherings",
+		order: 4,
+		eyebrow: "The places he went",
+		title: "Rides, gatherings, and nights with friends",
+		narrative: [
+			"Motorcycles gave Edwin another way to explore new places and spend time with others.",
+			"He enjoyed riding through Downtown, attending events, discovering places to eat, and relaxing with friends.",
+		],
+		imagePath: "curated/image4.jpg",
+		imageAlt: "Edwin riding through Downtown",
+		caption: "Riding through Downtown",
+		tone: "joyful",
+		relatedImageIds: ["image_4", "image_5", "image_6"],
+	},
+	{
+		id: "remembering-edwin",
+		order: 5,
+		eyebrow: "A difficult memory",
+		title: "Remembering what was lost",
+		narrative: [
+			"This chapter will provide a respectful transition from the memories of Edwin’s life to the ways his friends continue to remember him.",
+		],
+		imagePath: "curated/image7.jpg",
+		imageAlt: "Edwin's helmet after the accident",
+		caption: "His helmet after the accident",
+		tone: "memorial",
+		relatedImageIds: ["image_7"],
+		sensitive: true,
+	},
+	{
+		id: "the-ride-continues",
+		order: 6,
+		eyebrow: "His memory continues",
+		title: "The ride continues",
+		narrative: [
+			"Friends gathered for a memorial ride in Edwin’s honor.",
+			"His story continues through the people who carry these memories and share them with others.",
+		],
+		imagePath: "curated/image8.jpg",
+		imageAlt: "A memorial ride held in Edwin's honor",
+		caption: "Memorial ride held in his honor",
+		tone: "memorial",
+		relatedImageIds: ["image_8"],
+	},
+] satisfies StoryChapter[];
+
+export default storyChapters;
