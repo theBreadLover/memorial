@@ -25,4 +25,5 @@ export type MemorialImage = {
 	alt: string;
 	caption: string;
 	role: MemorialImageRole;
+	sensitive?: boolean;
 };

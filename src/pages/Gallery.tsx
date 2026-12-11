@@ -62,11 +62,13 @@ export default function Gallery() {
 
 	useEffect(() => {
 		async function load() {
-			const curated: GalleryItem[] = images.map((image) => ({
-				id: image.id,
-				path: image.path,
-				caption: image.caption,
-			}));
+			const curated: GalleryItem[] = images
+				.filter((image) => image.sensitive !== true)
+				.map((image) => ({
+					id: image.id,
+					path: image.path,
+					caption: image.caption,
+				}));
 
 			try {
 				const messages = await getApprovedMessages();
