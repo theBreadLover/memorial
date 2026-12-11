@@ -35,7 +35,7 @@ export default function StoryChapterSection({
 	const shouldHideImage: boolean =
 		chapter.sensitive === true && !isSensitiveImageVisible;
 
-	const imageContentId = `story-chapter-iamge-${chapter.id}`;
+	const imageContentId = `story-chapter-image-${chapter.id}`;
 
 	useEffect(() => {
 		let isActive: boolean = true;

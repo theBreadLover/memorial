@@ -49,6 +49,7 @@ const images = [
 		alt: "Edwin's helmet after the accident",
 		caption: "His helmet after the accident",
 		role: "story",
+		sensitive: true,
 	},
 	{
 		id: "image_8",
